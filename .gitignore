@@ -1,16 +1,14 @@
-Binaries/
 Intermediate/
 Saved/
 DerivedDataCache/
 .vs/
 *.sln
+*.pdb
 *.VC.db
 *.opensdf
 *.sdf
 *.suo
-Plugins/*/Binaries/
 Plugins/*/Intermediate/
-AssetRegistry.bin
 
 .idea/
 .vs/
