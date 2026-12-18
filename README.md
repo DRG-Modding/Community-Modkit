@@ -1,16 +1,10 @@
 # DRG Community Modkit Project
 
-## [Download](https://drive.google.com/file/d/1fHSIPI14A9GJhrFsSjlh8e2t06AECYAO/view?usp=sharing)
+NOW UPDATED FOR SEASON 7!!! With game shaders, PIE, and blueprint code decompiling all built in!! Have fun!
 
-## [Preview Video](https://youtu.be/0odKe6elOLQ)
+Demo video:
 
-**Current version:** `1.1`
-
-**Based on the game version:** `U38 (Season 4) Patch 10 (Maintenance Update)`
-
-**Based on the FSD-Template commit:** [U38P10](https://github.com/DRG-Modding/FSD-Template/commit/0da9e507ede3c5b71de929c1691337bd069a7a48)
-
-**Full opened project size:** `15GB`
+[![Demo video](https://img.youtube.com/vi/N4ozBJ7QFzk/0.jpg)](https://youtube.com/watch?v=N4ozBJ7QFzk)
 
 ## What is this for?
 
@@ -24,116 +18,75 @@ With this modkit, you can make your own content inside of the editor in almost t
 
 As an example, the [Mission Content Revise](https://mod.io/g/drg/m/massive-content-revise-testing) mod contains thousands of new and edited assets and would not be as good as it is today without the modkit.
 
-If you wish to use this modkit for learning or modding purposes, you __must__ have followed at *least* the [basic modding guide](https://mod.io/g/drg/r/drg-basic-modding-guide) first! If you are using this for blueprint modding, you __must__ have followed the [blueprint modding guide](https://mod.io/g/drg/r/how-to-blueprint-mod) too!
+## Prerequisites
 
-## Usage
+You need to own DRG and have the game installed.
 
-1. Unzip the modkit files into a folder name of your choice.
+The disk space that will be used - including custom engine and any intermediate folders created while using the project - is **30GB**. 
 
-2. Copy your mod files into the `Content` folder.
+If you haven't done so already, [follow these instructions on linking your Epic Games and GitHub accounts](https://www.epicgames.com/help/en-US/c-Category_EpicAccount/c-ConnectedAccounts/how-do-i-link-my-unreal-engine-account-with-my-github-account-a000084938?sessionInvalidated=true). If you don't do this, the below custom engine link will return a 404 not found.
 
-3. Then:
-    - If you have no interest in looking through the source code, just open the `FSD.uproject` (you need UE4.27 installed to open).
+### Windows users
 
-    - If you wish to look through the source code, you will need to generate the project files by right clicking the `FSD.uproject` file and selecting `Generate Visual Studio project files`, then open `FSD.sln` in your IDE.
+You need to install a [custom build of Unreal Engine 4.27](https://github.com/Buckminsterfullerene02/UnrealEngine/releases/drg-s7) (don't worry, you don't need to build or compile anything!). This build is approximately 15GB smaller than the vanilla build from Epic Games Store.
 
-4. Have fun being able to access thousands of references at once!
+It is best to install the engine:
+- Closer to the root of the drive (if file paths get too long, things break)
+- On a file path containing no spaces (some issues occur from not quoting paths correctly)
+- Onto an SSD or NVMe
+- On the same drive as you intend to put the project
 
-**Note:** There are three folders starting with `_` in the modkit files, that are *not* game files:
-- `_EditorBPs` contains editor utility blueprints and a debug map, that contains a grid of all the blueprint actors, static meshes & skeletal meshes in the game. Please note that this map will be laggy as the meshes are reconstructed with only the base level of detail (the highest quality)
-- `_MapDumper` which is the mod responsible for dumping the game's maps
-- `_ModHub` which is the latest version of the mod hub framework files
+You also need MSVC `v14.24.28315` or later (I think up to `14.29` or `14.3x`), which you can install from the Visual Studio 2022 components installer. 
 
-## UnrealLink
+### Linux users
 
-While most people use Visual Studio for opening the project solution as it is free, there is also another option if you have access to it anyway. 
+While I haven't tested it, this project should also work on Linux - you can package mods for Win64 and Linux platforms from here, and the mods will work exactly the same way.
 
-The [Jetbrains Rider](https://www.jetbrains.com/rider/download) IDE has a special system called [Unreal Link](https://www.jetbrains.com/help/rider/Unreal_Engine__UnrealLink_RiderLink.html) that enables advanced integration between the IDE and the editor. Here's an example of what UnrealLink could look like if you use it:
+To keep the custom engine build size minimal, it is only built for Win64 platform. Therefore, on Linux, you will need to build the engine from source.
 
-![Unreal Link](https://github.com/DRG-Modding/Community-Modkit/assets/84156063/4443553a-c4a9-43d0-ba8b-5a2d86fb7511)
+Build the engine version for the latest tag that this project is against - for example, if this project's last tag is `drg-s7`, build on the engine commit on the same tag `drg-s7`. 
+https://github.com/Buckminsterfullerene02/UnrealEngine/tags
 
-You can also change your IDE inside of `Editor preferences` -> `Source code`. Then, when you click on the base class of an asset, it will open the C++ class in your IDE.
+The instructions for building the engine and project is the same as any other Unreal Engine project on Linux - plenty of tutorials out there.
 
-## Modding
+Note: I haven't tested any of the automation (Suzie, Meatload) on Linux. Results may vary, or require fixups. Please contribute with fixes if required!
 
-Any C++ changes can be built like normal, just remember that there are now assets in the project that may break. This is why Unreal Link is so useful - you can use it to find out which assets may be affected by your changes.
+## Setting up and opening the project
 
-**Editing an existing game asset is not recommended, unless you know what you are doing!** Usually creating a child actor override of the asset you wish to edit is the best way to do it. This prevents possible mod conflicts.
+1. [Clone](https://docs.github.com/en/desktop/contributing-and-collaborating-using-github-desktop/adding-and-cloning-repositories/cloning-and-forking-repositories-from-github-desktop) or fork this repository. You may choose to download as `.zip`, but it will be much harder to get updates to the project if you do not clone it using `git` directly.
 
-## FAQ
+2. Open `GameInstallDirectory.txt` and paste in the location of your game install files like the example path. This should be the folder containing the `FSD.exe` file.
 
-**Why do blueprints have no code?**
+> [!Important] 
+> Content in the editor is read-only, meaning that even if it allows you to edit the asset, the package cannot be saved and the value will be lost the next time you open the editor. Later on, I will show you how to create uncooked copies of some assets which you can use in your mods.
 
-> Blueprints are compiled into kismet bytecode, which currently is not reconstructed back in the editor as it is an extremely difficult problem to tackle.
->
-> If you wish for an alternate, human-readable way to view the kismet bytecode, you can use [this tool](https://trumank.github.io/drg-control-flow-graphs/).
+3. Now right click on `FSD.uproject`, select **Switch Unreal Engine version**, then select to the folder containing the `Engine` folder from the custom engine.
 
-**Why are the materials and particles all white/fuzzy looking?**
+4. Open `FSD.uproject`. It may spend some time compiling some plugins and engine shaders first (2-10 mins depending on your hardware).
 
-> Unfortunately for us, the GSG are smart about their materials and used material parameters and switches in all of the base materials, which makes it basically impossible for us to reconstruct them automatically. This is because the parameter data is stored in the `globalshadercache.bin` file, rather than in the cooked `.uasset` data. 
->
-> By extension, because the particles are using these partially reconstructed materials, they too will look all weird.
-> 
-> However, you can manually "fix" a material in-editor if you know what it looks like in-game. There is a mod in the modkit files called `MapDumper` that can help you with this by spawning a textured cube with every base material in the game.
+## Upgrading from a previous engine and project version
 
-**When I open a reconstructed map, why is it all black?**
+1. Do a `git pull` of the repository so you get all the latest changes
 
-> You need to turn off post process material by going to `Show` -> `Post Processing` -> `Post Process Material` in the editor viewport.
+2. Download the new custom engine version (if there is one) and replace the old one with it (by deleting the old one first, then unzipping the new one)
 
-![How to turn off post process material](https://github.com/DRG-Modding/Community-Modkit/assets/84156063/ea0dcd96-f66a-4910-b3d2-7e3f9261bb00)
+3. Go through step 3 above to switch your `FSD.uproject` file to the new engine install
 
-**Why can't I open particles or sound waves?**
+##  Navigating the project
 
-> These asset types are actually the cooked files copied directly from the unpacked game files, since they work just fine in-editor as references. Cooked files cannot be opened or saved in the editor.
-> 
-> However, if you are feeling lucky or dangerous (that may cause cook failures), you can use the editor utility blueprint in `_EditorBPs` called `CookedToUncooked`. This will take any selected assets and "uncook" them in-place. This is very slow, and again, will very likely cause cook failures or even editor crashes.
-
-**What's with the blueprint actors in the debug world that look like big poles?**
-
-> These are the terrain carvers responsible for making special shapes in the terrain. As it is currently understood, their shapes are set during runtime by the static mesh carver (SMC) files.
-
-**Why are some assets missing?**
-
-> Some asset types are missing because the code to reconstruct them has not been written yet, or for some other reason. Please see the below section on missing files for more detail.
-
-## Missing files
-
-There are a few files that are in the game content but are not in the modkit content. These are:
-- Movies
-- Niagara assets
-- Media players
-- File media sources
-- Static mesh carvers (those that begin with `SMC_` in the unpacked files)
-
-## Known issues
-
-- Gameplay Tags in blueprints are all "None", so you will need to change those manually if you intend on using them as references
-- Animation sequences have no track data, so they won't play any sounds or particles
-- Some static meshs have the wrong material order - this may cause problems when merging static meshes together
+Once the project is open and you can see all the content, there are some additional tips you need to know to use it properly (aside from common UE editor actions):
+- When opening blueprints and widgets, you will just see a properties view. To see more info about the asset:
+    - Right click on blueprints and click "Make Uncooked Bluepriny Copy", this then allows you to see the component tree, variables, functions and events
+    - Right click on widgets and click "Make Uncooked Widget Copy", this makes a copy of the cooked widget into an uncooked one with the full widget tree and animations
+    - Right click on animation blueprints and click "Make Uncooked Animation Blueprint Copy", this does the same as blueprints and widgets
+- You can directly ctrl+c ctrl+v cooked data assets (and other simple asset types) into your mods by copying off of game data assets.
 
 ## Credits
 
-Buckminsterfullerene - Modkit creator (you can find the repo of helper files used to generate it [here](https://github.com/DRG-Modding/Modkit-Helpers))
-
-Credits related to [UE4SS UHT Generator](https://docs.ue4ss.com/guides/generating-uht-compatible-headers.html), the UE4SS utility used to generate the dummy C++ headers (FSD-Template):
-- Archengius
-- Narknon
-- Buckminsterfullerene
-
-Credits related to [UEAssetToolkitGenerator](https://github.com/LongerWarrior/UEAssetToolkitGenerator), the program used to generate JSON data about the assets from the unpacked files:
-- LongerWarrior
-- Buckminsterfullerene
-- atenfyr
-
-Credits related to [UEAssetToolkit](https://github.com/Buckminsterfullerene02/UEAssetToolkit-Fixes), the UE plugin used to generate the assets in-editor from the JSON data:
-- Archengius
-- Mircearoata
-- Buckminsterfullerene
-- LongerWarrior
-
-Credits related to the [FBX export pipeline](https://github.com/LongerWarrior/UEAssetToolkitGenerator/wiki/Generating-FBX):
-- CUE4Parse developers, Zain, Buckminsterfullerene (for the ActorX mass export script)
-- Zain, matyalatte, Befzz (for the FBX mass export blender scripts)
+- 1D-gh - Cooked shader loading code: https://github.com/1D-gh/UnrealEngine/commits/baseshaders/
+- Tamashh - Some 4.27 cooked editor work: https://github.com/Tamashh/UnrealEngine-CAS/commits/4.27/
+- My own work on DRG/Whiskerwood cooked editor (5.6, 5.7, 5.8): https://github.com/Buckminsterfullerene02/UnrealEngine/tree/sn2-5.7
+- trumank - jmap/Suzie
 
 ## Legal stuff
 
